@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gms:evidence:1",
+  "title": "GMS Evidence Bundle v1",
+  "type": "object",
+  "required": ["schemaVersion", "projectId", "createdAt", "redactionPolicy", "observations", "warnings"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "projectId": {"type": "string", "format": "uuid"},
+    "createdAt": {"type": "string", "format": "date-time"},
+    "target": {
+      "type": ["object", "null"],
+      "required": ["architecture", "imageName"],
+      "additionalProperties": false,
+      "properties": {
+        "imageName": {"type": "string", "maxLength": 255},
+        "architecture": {"enum": ["x86", "x64", "unknown"]},
+        "fingerprint": {"type": ["string", "null"], "pattern": "^[A-Fa-f0-9]{64}$"}
+      }
+    },
+    "redactionPolicy": {"enum": ["default", "userApprovedExtended"]},
+    "observations": {
+      "type": "array", "maxItems": 100000,
+      "items": {"$ref": "#/$defs/evidence"}
+    },
+    "warnings": {"type": "array", "maxItems": 1000, "items": {"type": "string", "maxLength": 4096}}
+  },
+  "$defs": {
+    "addressRef": {
+      "type": "object",
+      "required": ["kind", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"enum": ["absolute", "moduleRva", "snapshotRelative"]},
+        "value": {"type": "string", "pattern": "^0x([0-9A-Fa-f]{8}|[0-9A-Fa-f]{16})$"},
+        "moduleName": {"type": "string", "maxLength": 255},
+        "moduleFingerprint": {"type": "string", "pattern": "^[A-Fa-f0-9]{64}$"},
+        "sessionId": {"type": "string", "format": "uuid"},
+        "snapshotId": {"type": "string", "format": "uuid"}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "absolute"}}}, "then": {"required": ["sessionId"]}},
+        {"if": {"properties": {"kind": {"const": "moduleRva"}}}, "then": {"required": ["moduleFingerprint"]}},
+        {"if": {"properties": {"kind": {"const": "snapshotRelative"}}}, "then": {"required": ["snapshotId"]}}
+      ]
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "sessionId", "source", "observedAt", "claim", "stage", "observationRefs", "limitations", "provenance"],
+      "properties": {
+        "id": {"type": "string", "format": "uuid"},
+        "sessionId": {"type": "string", "format": "uuid"},
+        "source": {"enum": ["fixture", "liveAuthorized", "snapshot", "staticBinary", "importedEvidence", "etw"]},
+        "observedAt": {"type": "string", "format": "date-time"},
+        "claim": {"type": "string", "maxLength": 8192},
+        "stage": {"enum": ["unknown", "observed", "correlated", "verified", "rejected"]},
+        "observationRefs": {"type": "array", "maxItems": 1000, "items": {"type": "string", "format": "uuid"}},
+        "limitations": {"type": "array", "maxItems": 100, "items": {"type": "string", "maxLength": 4096}},
+        "provenance": {"type": "string", "maxLength": 4096},
+        "address": {"$ref": "#/$defs/addressRef"},
+        "status": {"enum": ["valid", "partial", "unreadable", "stale", "unknown"]},
+        "valueType": {"enum": ["byte", "int16", "uint16", "int32", "uint32", "int64", "uint64", "float32", "float64", "utf8", "utf16le", "bytes"]},
+        "displayValue": {"type": ["string", "null"], "maxLength": 4096},
+        "verificationRefs": {"type": "array", "minItems": 1, "maxItems": 1000, "items": {"type": "string", "format": "uuid"}}
+      },
+      "allOf": [
+        {"if": {"properties": {"stage": {"const": "verified"}}}, "then": {"required": ["verificationRefs"]}}
+      ]
+    }
+  }
+}

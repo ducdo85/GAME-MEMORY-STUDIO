@@ -1,0 +1,2607 @@
+{
+  "designVersion": "1.3",
+  "defaultRoute": "gms.m04.scanner",
+  "pageCount": 22,
+  "demoOnly": true,
+  "pages": [
+    {
+      "routeId": "gms.m14.overview",
+      "moduleId": "M14",
+      "serviceOwner": "G08",
+      "visualOwner": "G08",
+      "group": "START",
+      "icon": "◈",
+      "title": "Project overview",
+      "subtitle": "Tổng quan dự án và trạng thái các module.",
+      "fields": [],
+      "actions": [
+        {
+          "id": "new",
+          "label": "New project",
+          "primary": true,
+          "controlId": "gms.m14.overview.new"
+        },
+        {
+          "id": "open",
+          "label": "Open project",
+          "primary": false,
+          "controlId": "gms.m14.overview.open"
+        }
+      ],
+      "columns": [
+        "Module",
+        "Status",
+        "Source",
+        "Release"
+      ],
+      "rows": [
+        [
+          "Target Inspector",
+          "Demo",
+          "Fixture",
+          "V1"
+        ],
+        [
+          "Memory Scanner",
+          "Demo",
+          "Fixture",
+          "V1"
+        ],
+        [
+          "Snapshot Explorer",
+          "Demo",
+          "Offline",
+          "V2"
+        ],
+        [
+          "Event Monitor",
+          "Demo",
+          "Fixture",
+          "V2"
+        ],
+        [
+          "AI Gateway",
+          "Not configured",
+          "Offline",
+          "V3"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Project",
+          "value": "Demo Project"
+        },
+        {
+          "label": "Mode",
+          "value": "Read-only design preview"
+        },
+        {
+          "label": "Architecture",
+          "value": "x86 fixture"
+        },
+        {
+          "label": "Data source",
+          "value": "Synthetic"
+        }
+      ],
+      "stats": [
+        {
+          "label": "SESSION",
+          "value": "Demo"
+        },
+        {
+          "label": "MODULES",
+          "value": "17"
+        },
+        {
+          "label": "ROUTES",
+          "value": "22"
+        }
+      ],
+      "tableId": "gms.m14.overview.table"
+    },
+    {
+      "routeId": "gms.m01.target",
+      "moduleId": "M01",
+      "serviceOwner": "G01",
+      "visualOwner": "G08",
+      "group": "TARGET",
+      "icon": "◎",
+      "title": "Target Inspector",
+      "subtitle": "Chọn tiến trình được cấp quyền; chưa attach tiến trình thật trong bản demo.",
+      "fields": [
+        {
+          "id": "search",
+          "label": "Search",
+          "value": "Gms.TestTarget",
+          "options": [],
+          "controlId": "gms.m01.target.search"
+        },
+        {
+          "id": "architecture",
+          "label": "Architecture",
+          "value": "All",
+          "options": [
+            "All",
+            "x86",
+            "x64"
+          ],
+          "controlId": "gms.m01.target.architecture"
+        },
+        {
+          "id": "scope",
+          "label": "Scope",
+          "value": "Fixture only",
+          "options": [
+            "Fixture only",
+            "Offline"
+          ],
+          "controlId": "gms.m01.target.scope"
+        }
+      ],
+      "actions": [
+        {
+          "id": "refresh",
+          "label": "Refresh",
+          "primary": false,
+          "controlId": "gms.m01.target.refresh"
+        },
+        {
+          "id": "inspect",
+          "label": "Inspect",
+          "primary": false,
+          "controlId": "gms.m01.target.inspect"
+        },
+        {
+          "id": "attach",
+          "label": "Attach",
+          "primary": true,
+          "controlId": "gms.m01.target.attach"
+        }
+      ],
+      "columns": [
+        "Process",
+        "PID",
+        "Architecture",
+        "Access",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Gms.TestTarget.exe",
+          "8420",
+          "x86",
+          "Read-only",
+          "Demo"
+        ],
+        [
+          "Gms.TestTarget64.exe",
+          "8421",
+          "x64",
+          "Read-only",
+          "Demo"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Selection",
+          "value": "Gms.TestTarget.exe"
+        },
+        {
+          "label": "Session",
+          "value": "Demo provider"
+        },
+        {
+          "label": "Permission",
+          "value": "Not attached"
+        },
+        {
+          "label": "Fingerprint",
+          "value": "Synthetic only"
+        }
+      ],
+      "stats": [
+        {
+          "label": "CANDIDATES",
+          "value": "2"
+        },
+        {
+          "label": "SOURCE",
+          "value": "Fixture"
+        },
+        {
+          "label": "ATTACH",
+          "value": "Not active"
+        }
+      ],
+      "tableId": "gms.m01.target.table"
+    },
+    {
+      "routeId": "gms.m02.picker",
+      "moduleId": "M02",
+      "serviceOwner": "G01",
+      "visualOwner": "G08",
+      "group": "TARGET",
+      "icon": "⌖",
+      "title": "Mouse Inspector",
+      "subtitle": "Xem thông tin cửa sổ và UI Automation; không ánh xạ trực tiếp pixel sang ASM.",
+      "fields": [
+        {
+          "id": "mode",
+          "label": "Pick mode",
+          "value": "Window",
+          "options": [
+            "Window",
+            "UI element"
+          ],
+          "controlId": "gms.m02.picker.mode"
+        },
+        {
+          "id": "point",
+          "label": "Screen point",
+          "value": "640, 320",
+          "options": [],
+          "controlId": "gms.m02.picker.point"
+        },
+        {
+          "id": "dpi",
+          "label": "DPI",
+          "value": "125%",
+          "options": [],
+          "controlId": "gms.m02.picker.dpi"
+        }
+      ],
+      "actions": [
+        {
+          "id": "pick",
+          "label": "Pick window",
+          "primary": true,
+          "controlId": "gms.m02.picker.pick"
+        },
+        {
+          "id": "freeze",
+          "label": "Freeze selection",
+          "primary": false,
+          "controlId": "gms.m02.picker.freeze"
+        },
+        {
+          "id": "marker",
+          "label": "Create marker",
+          "primary": false,
+          "controlId": "gms.m02.picker.marker"
+        },
+        {
+          "id": "hud",
+          "label": "Toggle HUD",
+          "primary": false,
+          "controlId": "gms.m02.picker.hud"
+        },
+        {
+          "id": "pin",
+          "label": "Freeze / Pin",
+          "primary": false,
+          "controlId": "gms.m02.picker.pin"
+        },
+        {
+          "id": "capture",
+          "label": "Capture context",
+          "primary": false,
+          "controlId": "gms.m02.picker.capture"
+        }
+      ],
+      "columns": [
+        "Property",
+        "Value",
+        "Source",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Window",
+          "Demo fixture",
+          "HWND",
+          "Synthetic"
+        ],
+        [
+          "Control",
+          "Demo Health",
+          "UIA",
+          "Synthetic"
+        ],
+        [
+          "Point",
+          "640, 320",
+          "Pointer",
+          "Synthetic"
+        ],
+        [
+          "Code address",
+          "Unknown",
+          "—",
+          "Unconfirmed"
+        ]
+      ],
+      "details": [
+        {
+          "label": "HWND",
+          "value": "Synthetic"
+        },
+        {
+          "label": "Element status",
+          "value": "WindowOnly / UIA"
+        },
+        {
+          "label": "Client point",
+          "value": "Demo only"
+        },
+        {
+          "label": "Evidence",
+          "value": "Not verified"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m02.picker.table"
+    },
+    {
+      "routeId": "gms.m03.map",
+      "moduleId": "M03",
+      "serviceOwner": "G01",
+      "visualOwner": "G08",
+      "group": "MEMORY",
+      "icon": "▤",
+      "title": "Memory Map",
+      "subtitle": "Vùng nhớ, trạng thái trang và giới hạn quyền đọc.",
+      "fields": [
+        {
+          "id": "filter",
+          "label": "Filter",
+          "value": "Readable",
+          "options": [
+            "Readable",
+            "All",
+            "Image",
+            "Private"
+          ],
+          "controlId": "gms.m03.map.filter"
+        },
+        {
+          "id": "range",
+          "label": "Address scope",
+          "value": "Demo range",
+          "options": [],
+          "controlId": "gms.m03.map.range"
+        },
+        {
+          "id": "sort",
+          "label": "Sort",
+          "value": "Address ascending",
+          "options": [
+            "Address ascending",
+            "Size descending"
+          ],
+          "controlId": "gms.m03.map.sort"
+        }
+      ],
+      "actions": [
+        {
+          "id": "refresh",
+          "label": "Refresh",
+          "primary": true,
+          "controlId": "gms.m03.map.refresh"
+        },
+        {
+          "id": "hex",
+          "label": "Open HEX",
+          "primary": false,
+          "controlId": "gms.m03.map.hex"
+        },
+        {
+          "id": "scope",
+          "label": "Set scan scope",
+          "primary": false,
+          "controlId": "gms.m03.map.scope"
+        }
+      ],
+      "columns": [
+        "Base address",
+        "Size",
+        "Type",
+        "Protection",
+        "Read status"
+      ],
+      "rows": [
+        [
+          "0x10000000",
+          "64 KiB",
+          "Image",
+          "R-X",
+          "Demo"
+        ],
+        [
+          "0x10010000",
+          "1 MiB",
+          "Private",
+          "R--",
+          "Demo"
+        ],
+        [
+          "0x10110000",
+          "4 KiB",
+          "Private",
+          "No access",
+          "Skipped"
+        ],
+        [
+          "0x10111000",
+          "128 KiB",
+          "Mapped",
+          "R--",
+          "Demo"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Region",
+          "value": "0x10010000"
+        },
+        {
+          "label": "Size",
+          "value": "1 MiB"
+        },
+        {
+          "label": "Validity",
+          "value": "Synthetic"
+        },
+        {
+          "label": "Policy",
+          "value": "Read-only"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m03.map.table"
+    },
+    {
+      "routeId": "gms.m03.hex",
+      "moduleId": "M03",
+      "serviceOwner": "G01",
+      "visualOwner": "G08",
+      "group": "MEMORY",
+      "icon": "▦",
+      "title": "HEX Viewer",
+      "subtitle": "Đọc byte hợp lệ, giải thích kiểu dữ liệu; không chỉnh bộ nhớ.",
+      "fields": [
+        {
+          "id": "address",
+          "label": "Address",
+          "value": "0x10001000",
+          "options": [],
+          "controlId": "gms.m03.hex.address"
+        },
+        {
+          "id": "rows",
+          "label": "Bytes per row",
+          "value": "16",
+          "options": [
+            "8",
+            "16",
+            "32"
+          ],
+          "controlId": "gms.m03.hex.rows"
+        },
+        {
+          "id": "encoding",
+          "label": "Encoding",
+          "value": "ASCII",
+          "options": [
+            "ASCII",
+            "UTF-8",
+            "UTF-16LE"
+          ],
+          "controlId": "gms.m03.hex.encoding"
+        }
+      ],
+      "actions": [
+        {
+          "id": "go",
+          "label": "Go to",
+          "primary": true,
+          "controlId": "gms.m03.hex.go"
+        },
+        {
+          "id": "copy",
+          "label": "Copy HEX",
+          "primary": false,
+          "controlId": "gms.m03.hex.copy"
+        },
+        {
+          "id": "bookmark",
+          "label": "Bookmark",
+          "primary": false,
+          "controlId": "gms.m03.hex.bookmark"
+        }
+      ],
+      "columns": [
+        "Address",
+        "HEX bytes",
+        "ASCII",
+        "Validity"
+      ],
+      "rows": [
+        [
+          "0x10001000",
+          "E8 03 00 00  F4 01 00 00  2A 00 00 00  03 00 00 00",
+          "........*.......",
+          "Demo"
+        ],
+        [
+          "0x10001010",
+          "30 00 31 00  32 00 00 00  00 00 00 00  ?? ?? ?? ??",
+          "0.1.2........???",
+          "Partial"
+        ],
+        [
+          "0x10001020",
+          "00 00 80 3F  00 00 00 40  00 00 00 00  00 00 00 00",
+          "...?...@........",
+          "Demo"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Selected",
+          "value": "0x10001000"
+        },
+        {
+          "label": "Int32",
+          "value": "1000"
+        },
+        {
+          "label": "UInt32",
+          "value": "1000"
+        },
+        {
+          "label": "Byte validity",
+          "value": "Demo data"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m03.hex.table"
+    },
+    {
+      "routeId": "gms.m04.scanner",
+      "moduleId": "M04",
+      "serviceOwner": "G02",
+      "visualOwner": "G08",
+      "group": "MEMORY",
+      "icon": "⌕",
+      "title": "Memory Scanner",
+      "subtitle": "Tìm và lọc giá trị; tất cả kết quả bên dưới là dữ liệu fixture.",
+      "fields": [
+        {
+          "id": "valueType",
+          "label": "Value type",
+          "value": "Int32",
+          "options": [
+            "Byte",
+            "Int16",
+            "Int32",
+            "Int64",
+            "Float32",
+            "Float64",
+            "String",
+            "Bytes"
+          ],
+          "controlId": "gms.m04.scanner.valueType"
+        },
+        {
+          "id": "scanType",
+          "label": "Scan type",
+          "value": "Exact value",
+          "options": [
+            "Exact value",
+            "Unknown initial",
+            "Changed",
+            "Unchanged",
+            "Increased",
+            "Decreased",
+            "Between"
+          ],
+          "controlId": "gms.m04.scanner.scanType"
+        },
+        {
+          "id": "value",
+          "label": "Value",
+          "value": "1000",
+          "options": [],
+          "controlId": "gms.m04.scanner.value"
+        },
+        {
+          "id": "scope",
+          "label": "Memory scope",
+          "value": "Readable regions",
+          "options": [
+            "Readable regions",
+            "Selected range",
+            "Snapshot"
+          ],
+          "controlId": "gms.m04.scanner.scope"
+        }
+      ],
+      "actions": [
+        {
+          "id": "first",
+          "label": "First scan",
+          "primary": true,
+          "controlId": "gms.m04.scanner.first"
+        },
+        {
+          "id": "next",
+          "label": "Next scan",
+          "primary": false,
+          "controlId": "gms.m04.scanner.next"
+        },
+        {
+          "id": "new",
+          "label": "New scan",
+          "primary": false,
+          "controlId": "gms.m04.scanner.new"
+        },
+        {
+          "id": "cancel",
+          "label": "Cancel",
+          "primary": false,
+          "controlId": "gms.m04.scanner.cancel"
+        },
+        {
+          "id": "verify",
+          "label": "Start verification",
+          "primary": false,
+          "controlId": "gms.m04.scanner.verify"
+        },
+        {
+          "id": "capture",
+          "label": "Capture context",
+          "primary": false,
+          "controlId": "gms.m04.scanner.capture"
+        }
+      ],
+      "columns": [
+        "Address",
+        "Type",
+        "Current",
+        "Previous",
+        "Δ",
+        "Status"
+      ],
+      "rows": [
+        [
+          "0x10001000",
+          "Int32",
+          "1000",
+          "950",
+          "+50",
+          "Observed"
+        ],
+        [
+          "0x10002004",
+          "Int32",
+          "1000",
+          "1000",
+          "0",
+          "Observed"
+        ],
+        [
+          "0x10004120",
+          "Int32",
+          "1000",
+          "800",
+          "+200",
+          "Observed"
+        ],
+        [
+          "0x100052A0",
+          "Int32",
+          "1000",
+          "900",
+          "+100",
+          "Observed"
+        ],
+        [
+          "0x10007610",
+          "Int32",
+          "1000",
+          "1020",
+          "-20",
+          "Observed"
+        ],
+        [
+          "0x10009B00",
+          "Int32",
+          "1000",
+          "—",
+          "—",
+          "Unverified"
+        ],
+        [
+          "0x1000B7F0",
+          "Int32",
+          "1000",
+          "980",
+          "+20",
+          "Observed"
+        ],
+        [
+          "0x1000D210",
+          "Int32",
+          "1000",
+          "1000",
+          "0",
+          "Observed"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Selected address",
+          "value": "0x10001000"
+        },
+        {
+          "label": "Data type",
+          "value": "Int32 · 4 bytes"
+        },
+        {
+          "label": "Current value",
+          "value": "1,000"
+        },
+        {
+          "label": "Previous value",
+          "value": "950"
+        },
+        {
+          "label": "Evidence stage",
+          "value": "Observed · Unverified"
+        },
+        {
+          "label": "Source",
+          "value": "Synthetic fixture"
+        },
+        {
+          "label": "Last observed",
+          "value": "Demo"
+        }
+      ],
+      "stats": [
+        {
+          "label": "MATCHES",
+          "value": "8"
+        },
+        {
+          "label": "SCANNED",
+          "value": "128 KiB"
+        },
+        {
+          "label": "COVERAGE",
+          "value": "Demo"
+        }
+      ],
+      "tableId": "gms.m04.scanner.table"
+    },
+    {
+      "routeId": "gms.m05.watch",
+      "moduleId": "M05",
+      "serviceOwner": "G02",
+      "visualOwner": "G08",
+      "group": "MEMORY",
+      "icon": "∿",
+      "title": "Memory Watch",
+      "subtitle": "Theo dõi giá trị và trạng thái đã quan sát.",
+      "fields": [
+        {
+          "id": "interval",
+          "label": "Refresh interval",
+          "value": "500 ms",
+          "options": [
+            "250 ms",
+            "500 ms",
+            "1 s",
+            "2 s"
+          ],
+          "controlId": "gms.m05.watch.interval"
+        },
+        {
+          "id": "group",
+          "label": "Group",
+          "value": "Demo character",
+          "options": [
+            "Demo character",
+            "All"
+          ],
+          "controlId": "gms.m05.watch.group"
+        },
+        {
+          "id": "status",
+          "label": "Status",
+          "value": "All",
+          "options": [
+            "All",
+            "Valid",
+            "Stale"
+          ],
+          "controlId": "gms.m05.watch.status"
+        }
+      ],
+      "actions": [
+        {
+          "id": "add",
+          "label": "Add watch",
+          "primary": true,
+          "controlId": "gms.m05.watch.add"
+        },
+        {
+          "id": "pause",
+          "label": "Pause",
+          "primary": false,
+          "controlId": "gms.m05.watch.pause"
+        },
+        {
+          "id": "export",
+          "label": "Export",
+          "primary": false,
+          "controlId": "gms.m05.watch.export"
+        }
+      ],
+      "columns": [
+        "Name",
+        "Address",
+        "Type",
+        "Value",
+        "Age",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Demo Health",
+          "0x10001000",
+          "Int32",
+          "1000",
+          "0.2 s",
+          "Demo"
+        ],
+        [
+          "Demo Energy",
+          "0x10001004",
+          "Int32",
+          "500",
+          "0.2 s",
+          "Demo"
+        ],
+        [
+          "Demo Level",
+          "0x10001008",
+          "Int32",
+          "42",
+          "0.2 s",
+          "Demo"
+        ],
+        [
+          "Demo Zone",
+          "0x1000100C",
+          "Int32",
+          "3",
+          "0.2 s",
+          "Demo"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Selected",
+          "value": "Demo Health"
+        },
+        {
+          "label": "Refresh",
+          "value": "500 ms"
+        },
+        {
+          "label": "Validation",
+          "value": "Unverified"
+        },
+        {
+          "label": "Source",
+          "value": "Fixture"
+        }
+      ],
+      "stats": [
+        {
+          "label": "WATCHES",
+          "value": "4"
+        },
+        {
+          "label": "ACTIVE",
+          "value": "Demo"
+        },
+        {
+          "label": "REFRESH",
+          "value": "500 ms"
+        }
+      ],
+      "tableId": "gms.m05.watch.table"
+    },
+    {
+      "routeId": "gms.m06.snapshot",
+      "moduleId": "M06",
+      "serviceOwner": "G03",
+      "visualOwner": "G08",
+      "group": "ANALYSIS",
+      "icon": "◫",
+      "title": "Snapshots & Diff",
+      "subtitle": "So sánh ảnh chụp dữ liệu, giữ provenance và coverage.",
+      "fields": [
+        {
+          "id": "a",
+          "label": "Snapshot A",
+          "value": "demo-start",
+          "options": [],
+          "controlId": "gms.m06.snapshot.a"
+        },
+        {
+          "id": "b",
+          "label": "Snapshot B",
+          "value": "demo-after",
+          "options": [],
+          "controlId": "gms.m06.snapshot.b"
+        },
+        {
+          "id": "scope",
+          "label": "Compare scope",
+          "value": "Common ranges",
+          "options": [
+            "Common ranges",
+            "Selected module"
+          ],
+          "controlId": "gms.m06.snapshot.scope"
+        }
+      ],
+      "actions": [
+        {
+          "id": "capture",
+          "label": "Capture",
+          "primary": true,
+          "controlId": "gms.m06.snapshot.capture"
+        },
+        {
+          "id": "import",
+          "label": "Import",
+          "primary": false,
+          "controlId": "gms.m06.snapshot.import"
+        },
+        {
+          "id": "diff",
+          "label": "Compare",
+          "primary": false,
+          "controlId": "gms.m06.snapshot.diff"
+        }
+      ],
+      "columns": [
+        "Range",
+        "Before",
+        "After",
+        "Change",
+        "Coverage"
+      ],
+      "rows": [
+        [
+          "0x10001000",
+          "950",
+          "1000",
+          "+50",
+          "Demo"
+        ],
+        [
+          "0x10001004",
+          "500",
+          "500",
+          "0",
+          "Demo"
+        ],
+        [
+          "0x10001008",
+          "41",
+          "42",
+          "+1",
+          "Demo"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Consistency",
+          "value": "Best effort"
+        },
+        {
+          "label": "Source",
+          "value": "Synthetic snapshots"
+        },
+        {
+          "label": "Missing ranges",
+          "value": "0 in fixture"
+        },
+        {
+          "label": "Artifact hash",
+          "value": "Mock"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m06.snapshot.table"
+    },
+    {
+      "routeId": "gms.m07.structure",
+      "moduleId": "M07",
+      "serviceOwner": "G03",
+      "visualOwner": "G08",
+      "group": "ANALYSIS",
+      "icon": "▥",
+      "title": "Structure Explorer",
+      "subtitle": "Định nghĩa field, giải thích kiểu và so sánh snapshot.",
+      "fields": [
+        {
+          "id": "schema",
+          "label": "Schema",
+          "value": "DemoCharacter",
+          "options": [],
+          "controlId": "gms.m07.structure.schema"
+        },
+        {
+          "id": "base",
+          "label": "Base reference",
+          "value": "0x10001000",
+          "options": [],
+          "controlId": "gms.m07.structure.base"
+        },
+        {
+          "id": "arch",
+          "label": "Architecture",
+          "value": "x86",
+          "options": [
+            "x86",
+            "x64"
+          ],
+          "controlId": "gms.m07.structure.arch"
+        }
+      ],
+      "actions": [
+        {
+          "id": "add",
+          "label": "Add field",
+          "primary": true,
+          "controlId": "gms.m07.structure.add"
+        },
+        {
+          "id": "interpret",
+          "label": "Interpret",
+          "primary": false,
+          "controlId": "gms.m07.structure.interpret"
+        },
+        {
+          "id": "compare",
+          "label": "Compare",
+          "primary": false,
+          "controlId": "gms.m07.structure.compare"
+        }
+      ],
+      "columns": [
+        "Offset",
+        "Field",
+        "Type",
+        "Value",
+        "Status"
+      ],
+      "rows": [
+        [
+          "0x00",
+          "health",
+          "Int32",
+          "1000",
+          "Hypothesis"
+        ],
+        [
+          "0x04",
+          "energy",
+          "Int32",
+          "500",
+          "Hypothesis"
+        ],
+        [
+          "0x08",
+          "level",
+          "Int32",
+          "42",
+          "Hypothesis"
+        ],
+        [
+          "0x0C",
+          "zone",
+          "Int32",
+          "3",
+          "Hypothesis"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Schema",
+          "value": "DemoCharacter v1"
+        },
+        {
+          "label": "Source",
+          "value": "Fixture"
+        },
+        {
+          "label": "Validation",
+          "value": "Unverified"
+        },
+        {
+          "label": "Field size",
+          "value": "4 bytes"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m07.structure.table"
+    },
+    {
+      "routeId": "gms.m07.pointer",
+      "moduleId": "M07",
+      "serviceOwner": "G03",
+      "visualOwner": "G08",
+      "group": "ANALYSIS",
+      "icon": "⑂",
+      "title": "Pointer Explorer",
+      "subtitle": "Khám phá ứng viên đường tham chiếu trong snapshot được phép.",
+      "fields": [
+        {
+          "id": "snapshot",
+          "label": "Snapshot",
+          "value": "demo-start",
+          "options": [],
+          "controlId": "gms.m07.pointer.snapshot"
+        },
+        {
+          "id": "target",
+          "label": "Target reference",
+          "value": "0x10001000",
+          "options": [],
+          "controlId": "gms.m07.pointer.target"
+        },
+        {
+          "id": "depth",
+          "label": "Depth budget",
+          "value": "3",
+          "options": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "controlId": "gms.m07.pointer.depth"
+        }
+      ],
+      "actions": [
+        {
+          "id": "discover",
+          "label": "Discover",
+          "primary": true,
+          "controlId": "gms.m07.pointer.discover"
+        },
+        {
+          "id": "validate",
+          "label": "Validate candidate",
+          "primary": false,
+          "controlId": "gms.m07.pointer.validate"
+        },
+        {
+          "id": "pin",
+          "label": "Pin path",
+          "primary": false,
+          "controlId": "gms.m07.pointer.pin"
+        }
+      ],
+      "columns": [
+        "Candidate",
+        "Steps",
+        "Snapshot A",
+        "Snapshot B",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Fixture path A",
+          "2",
+          "Matched",
+          "Matched",
+          "Observed"
+        ],
+        [
+          "Fixture path B",
+          "3",
+          "Matched",
+          "Missing",
+          "Unverified"
+        ],
+        [
+          "Fixture path C",
+          "1",
+          "Matched",
+          "Mismatch",
+          "Rejected"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Scope",
+          "value": "Offline fixture"
+        },
+        {
+          "label": "Pointer width",
+          "value": "4 bytes"
+        },
+        {
+          "label": "Validation",
+          "value": "Version-specific"
+        },
+        {
+          "label": "No live scan",
+          "value": "Design preview"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m07.pointer.table"
+    },
+    {
+      "routeId": "gms.m08.asm",
+      "moduleId": "M08",
+      "serviceOwner": "G04",
+      "visualOwner": "G08",
+      "group": "ANALYSIS",
+      "icon": "≋",
+      "title": "Disassembler",
+      "subtitle": "Hiển thị ASM từ mã máy đã chọn; không patch.",
+      "fields": [
+        {
+          "id": "address",
+          "label": "Start reference",
+          "value": "demo.exe+0x1020",
+          "options": [],
+          "controlId": "gms.m08.asm.address"
+        },
+        {
+          "id": "mode",
+          "label": "Decode mode",
+          "value": "x86",
+          "options": [
+            "x86",
+            "x64"
+          ],
+          "controlId": "gms.m08.asm.mode"
+        },
+        {
+          "id": "format",
+          "label": "Syntax",
+          "value": "Intel",
+          "options": [
+            "Intel",
+            "Masm",
+            "NASM"
+          ],
+          "controlId": "gms.m08.asm.format"
+        }
+      ],
+      "actions": [
+        {
+          "id": "decode",
+          "label": "Decode",
+          "primary": true,
+          "controlId": "gms.m08.asm.decode"
+        },
+        {
+          "id": "static",
+          "label": "Static match",
+          "primary": false,
+          "controlId": "gms.m08.asm.static"
+        },
+        {
+          "id": "ai",
+          "label": "Analyze with AI",
+          "primary": false,
+          "controlId": "gms.m08.asm.ai"
+        }
+      ],
+      "columns": [
+        "Address / RVA",
+        "Bytes",
+        "Mnemonic",
+        "Operands",
+        "Decode"
+      ],
+      "rows": [
+        [
+          "demo+0x1020",
+          "8B 45 FC",
+          "mov",
+          "eax, [ebp-4]",
+          "Demo"
+        ],
+        [
+          "demo+0x1023",
+          "83 C0 01",
+          "add",
+          "eax, 1",
+          "Demo"
+        ],
+        [
+          "demo+0x1026",
+          "89 45 FC",
+          "mov",
+          "[ebp-4], eax",
+          "Demo"
+        ],
+        [
+          "demo+0x1029",
+          "C3",
+          "ret",
+          "—",
+          "Demo"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Architecture",
+          "value": "x86"
+        },
+        {
+          "label": "Source",
+          "value": "Synthetic instruction bytes"
+        },
+        {
+          "label": "Function boundary",
+          "value": "Unconfirmed"
+        },
+        {
+          "label": "Confidence",
+          "value": "Observed text"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m08.asm.table"
+    },
+    {
+      "routeId": "gms.m09.static",
+      "moduleId": "M09",
+      "serviceOwner": "G04",
+      "visualOwner": "G08",
+      "group": "ANALYSIS",
+      "icon": "▣",
+      "title": "Static Analysis",
+      "subtitle": "Metadata PE, symbol và import từ binary được quyền.",
+      "fields": [
+        {
+          "id": "binary",
+          "label": "Binary",
+          "value": "Gms.TestTarget.exe",
+          "options": [],
+          "controlId": "gms.m09.static.binary"
+        },
+        {
+          "id": "hash",
+          "label": "Fingerprint",
+          "value": "Demo fingerprint",
+          "options": [],
+          "controlId": "gms.m09.static.hash"
+        },
+        {
+          "id": "symbol",
+          "label": "Symbols",
+          "value": "Local only",
+          "options": [
+            "Local only",
+            "Imported"
+          ],
+          "controlId": "gms.m09.static.symbol"
+        }
+      ],
+      "actions": [
+        {
+          "id": "import",
+          "label": "Import binary",
+          "primary": true,
+          "controlId": "gms.m09.static.import"
+        },
+        {
+          "id": "symbols",
+          "label": "Resolve symbols",
+          "primary": false,
+          "controlId": "gms.m09.static.symbols"
+        },
+        {
+          "id": "analyze",
+          "label": "Import analysis",
+          "primary": false,
+          "controlId": "gms.m09.static.analyze"
+        }
+      ],
+      "columns": [
+        "RVA",
+        "Symbol / function",
+        "Source",
+        "Validation"
+      ],
+      "rows": [
+        [
+          "0x1020",
+          "DemoFunction",
+          "Fixture",
+          "Synthetic"
+        ],
+        [
+          "0x1100",
+          "DemoState",
+          "Fixture",
+          "Synthetic"
+        ],
+        [
+          "—",
+          "Unknown",
+          "None",
+          "Unconfirmed"
+        ]
+      ],
+      "details": [
+        {
+          "label": "PE architecture",
+          "value": "x86"
+        },
+        {
+          "label": "Fingerprint",
+          "value": "Demo only"
+        },
+        {
+          "label": "Static source",
+          "value": "Fixture"
+        },
+        {
+          "label": "External analysis",
+          "value": "Disabled"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m09.static.table"
+    },
+    {
+      "routeId": "gms.m10.events",
+      "moduleId": "M10",
+      "serviceOwner": "G05",
+      "visualOwner": "G08",
+      "group": "MONITOR",
+      "icon": "◷",
+      "title": "Event Monitor",
+      "subtitle": "Timeline sự kiện ETW và trạng thái provider.",
+      "fields": [
+        {
+          "id": "provider",
+          "label": "Provider",
+          "value": "Fixture EventSource",
+          "options": [
+            "Fixture EventSource",
+            "Process",
+            "File",
+            "Registry",
+            "Network metadata"
+          ],
+          "controlId": "gms.m10.events.provider"
+        },
+        {
+          "id": "filter",
+          "label": "Filter",
+          "value": "Demo target",
+          "options": [],
+          "controlId": "gms.m10.events.filter"
+        },
+        {
+          "id": "time",
+          "label": "Time window",
+          "value": "Last 1 min",
+          "options": [
+            "Last 1 min",
+            "Last 5 min",
+            "All retained"
+          ],
+          "controlId": "gms.m10.events.time"
+        }
+      ],
+      "actions": [
+        {
+          "id": "start",
+          "label": "Start capture",
+          "primary": true,
+          "controlId": "gms.m10.events.start"
+        },
+        {
+          "id": "pause",
+          "label": "Pause view",
+          "primary": false,
+          "controlId": "gms.m10.events.pause"
+        },
+        {
+          "id": "stop",
+          "label": "Stop",
+          "primary": false,
+          "controlId": "gms.m10.events.stop"
+        },
+        {
+          "id": "export",
+          "label": "Export",
+          "primary": false,
+          "controlId": "gms.m10.events.export"
+        }
+      ],
+      "columns": [
+        "Time",
+        "Category",
+        "Operation",
+        "PID",
+        "Status"
+      ],
+      "rows": [
+        [
+          "10:32:00.105",
+          "Fixture",
+          "State changed",
+          "8420",
+          "Demo"
+        ],
+        [
+          "10:32:00.431",
+          "Process",
+          "Demo process event",
+          "8420",
+          "Demo"
+        ],
+        [
+          "10:32:01.205",
+          "Fixture",
+          "Marker A",
+          "8420",
+          "Demo"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Provider",
+          "value": "Synthetic"
+        },
+        {
+          "label": "Dropped events",
+          "value": "Unknown"
+        },
+        {
+          "label": "Capture",
+          "value": "Not running"
+        },
+        {
+          "label": "Payload",
+          "value": "Metadata only"
+        }
+      ],
+      "stats": [
+        {
+          "label": "EVENTS",
+          "value": "3"
+        },
+        {
+          "label": "DROPS",
+          "value": "—"
+        },
+        {
+          "label": "CAPTURE",
+          "value": "Demo"
+        }
+      ],
+      "tableId": "gms.m10.events.table"
+    },
+    {
+      "routeId": "gms.m11.correlation",
+      "moduleId": "M11",
+      "serviceOwner": "G05",
+      "visualOwner": "G08",
+      "group": "MONITOR",
+      "icon": "⟷",
+      "title": "Evidence Correlation",
+      "subtitle": "Liên kết marker, observation và event; không khẳng định nhân quả.",
+      "fields": [
+        {
+          "id": "marker",
+          "label": "Marker",
+          "value": "Demo marker A",
+          "options": [],
+          "controlId": "gms.m11.correlation.marker"
+        },
+        {
+          "id": "window",
+          "label": "Time window",
+          "value": "±500 ms",
+          "options": [
+            "±100 ms",
+            "±500 ms",
+            "±1 s"
+          ],
+          "controlId": "gms.m11.correlation.window"
+        },
+        {
+          "id": "source",
+          "label": "Source",
+          "value": "Fixture",
+          "options": [],
+          "controlId": "gms.m11.correlation.source"
+        }
+      ],
+      "actions": [
+        {
+          "id": "correlate",
+          "label": "Correlate",
+          "primary": true,
+          "controlId": "gms.m11.correlation.correlate"
+        },
+        {
+          "id": "compare",
+          "label": "Compare control",
+          "primary": false,
+          "controlId": "gms.m11.correlation.compare"
+        },
+        {
+          "id": "pin",
+          "label": "Pin evidence",
+          "primary": false,
+          "controlId": "gms.m11.correlation.pin"
+        }
+      ],
+      "columns": [
+        "Observation",
+        "Evidence",
+        "Stage",
+        "Limitation"
+      ],
+      "rows": [
+        [
+          "Health value changed",
+          "Fixture A/B",
+          "Observed",
+          "Synthetic"
+        ],
+        [
+          "Marker and event",
+          "Timeline",
+          "Correlated",
+          "Not causation"
+        ],
+        [
+          "Code relation",
+          "None",
+          "Insufficient",
+          "No code ref"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Selected claim",
+          "value": "Health value changed"
+        },
+        {
+          "label": "Evidence stage",
+          "value": "Observed"
+        },
+        {
+          "label": "Verification",
+          "value": "Not verified"
+        },
+        {
+          "label": "Time window",
+          "value": "±500 ms"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m11.correlation.table"
+    },
+    {
+      "routeId": "gms.m12.projects",
+      "moduleId": "M12",
+      "serviceOwner": "G06",
+      "visualOwner": "G08",
+      "group": "PROJECT",
+      "icon": "▱",
+      "title": "Projects",
+      "subtitle": "Quản lý project, artifact và phiên làm việc.",
+      "fields": [
+        {
+          "id": "project",
+          "label": "Project",
+          "value": "Demo Project",
+          "options": [],
+          "controlId": "gms.m12.projects.project"
+        },
+        {
+          "id": "filter",
+          "label": "Filter",
+          "value": "All",
+          "options": [
+            "All",
+            "Snapshot",
+            "Trace",
+            "Export"
+          ],
+          "controlId": "gms.m12.projects.filter"
+        }
+      ],
+      "actions": [
+        {
+          "id": "new",
+          "label": "New project",
+          "primary": true,
+          "controlId": "gms.m12.projects.new"
+        },
+        {
+          "id": "open",
+          "label": "Open",
+          "primary": false,
+          "controlId": "gms.m12.projects.open"
+        },
+        {
+          "id": "save",
+          "label": "Save",
+          "primary": false,
+          "controlId": "gms.m12.projects.save"
+        }
+      ],
+      "columns": [
+        "Artifact",
+        "Type",
+        "Source",
+        "Status"
+      ],
+      "rows": [
+        [
+          "demo-start",
+          "Snapshot",
+          "Fixture",
+          "Demo"
+        ],
+        [
+          "demo-after",
+          "Snapshot",
+          "Fixture",
+          "Demo"
+        ],
+        [
+          "demo-events",
+          "Timeline",
+          "Fixture",
+          "Demo"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Project",
+          "value": "Demo Project"
+        },
+        {
+          "label": "Storage",
+          "value": "Not persisted"
+        },
+        {
+          "label": "Reopen",
+          "value": "Offline"
+        },
+        {
+          "label": "Quota",
+          "value": "Prototype only"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m12.projects.table"
+    },
+    {
+      "routeId": "gms.m12.evidence",
+      "moduleId": "M12",
+      "serviceOwner": "G06",
+      "visualOwner": "G08",
+      "group": "PROJECT",
+      "icon": "▧",
+      "title": "Evidence & Export",
+      "subtitle": "Chọn evidence, định dạng và profile bảo mật.",
+      "fields": [
+        {
+          "id": "format",
+          "label": "Export format",
+          "value": "JSON",
+          "options": [
+            "JSON",
+            "JSONL",
+            "CSV",
+            "Markdown"
+          ],
+          "controlId": "gms.m12.evidence.format"
+        },
+        {
+          "id": "redact",
+          "label": "Redaction",
+          "value": "Default",
+          "options": [
+            "Default",
+            "Extended with consent"
+          ],
+          "controlId": "gms.m12.evidence.redact"
+        },
+        {
+          "id": "selection",
+          "label": "Selection",
+          "value": "Selected evidence",
+          "options": [],
+          "controlId": "gms.m12.evidence.selection"
+        }
+      ],
+      "actions": [
+        {
+          "id": "preview",
+          "label": "Preview",
+          "primary": true,
+          "controlId": "gms.m12.evidence.preview"
+        },
+        {
+          "id": "export",
+          "label": "Export",
+          "primary": false,
+          "controlId": "gms.m12.evidence.export"
+        },
+        {
+          "id": "verify",
+          "label": "Review evidence",
+          "primary": false,
+          "controlId": "gms.m12.evidence.verify"
+        },
+        {
+          "id": "context",
+          "label": "Capture context",
+          "primary": false,
+          "controlId": "gms.m12.evidence.context"
+        }
+      ],
+      "columns": [
+        "Claim",
+        "Source",
+        "Stage",
+        "Export"
+      ],
+      "rows": [
+        [
+          "Value observed",
+          "Fixture",
+          "Observed",
+          "Selected"
+        ],
+        [
+          "Marker related",
+          "Fixture",
+          "Correlated",
+          "Optional"
+        ],
+        [
+          "Function relation",
+          "None",
+          "Insufficient",
+          "Excluded"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Format",
+          "value": "JSON"
+        },
+        {
+          "label": "Redaction",
+          "value": "Default"
+        },
+        {
+          "label": "Raw bytes",
+          "value": "Excluded"
+        },
+        {
+          "label": "Destination",
+          "value": "Local design preview"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m12.evidence.table"
+    },
+    {
+      "routeId": "gms.m13.qa",
+      "moduleId": "M13",
+      "serviceOwner": "G07",
+      "visualOwner": "G08",
+      "group": "PROJECT",
+      "icon": "✓",
+      "title": "Automation QA",
+      "subtitle": "Dành cho fixture/API test được duyệt; dry-run mặc định.",
+      "fields": [
+        {
+          "id": "fixture",
+          "label": "Fixture",
+          "value": "Demo simulation",
+          "options": [],
+          "controlId": "gms.m13.qa.fixture"
+        },
+        {
+          "id": "rule",
+          "label": "Rule",
+          "value": "Check health threshold",
+          "options": [],
+          "controlId": "gms.m13.qa.rule"
+        },
+        {
+          "id": "mode",
+          "label": "Execution mode",
+          "value": "Dry run",
+          "options": [
+            "Dry run",
+            "Fixture test"
+          ],
+          "controlId": "gms.m13.qa.mode"
+        }
+      ],
+      "actions": [
+        {
+          "id": "dry",
+          "label": "Dry run",
+          "primary": true,
+          "controlId": "gms.m13.qa.dry"
+        },
+        {
+          "id": "start",
+          "label": "Start test",
+          "primary": false,
+          "controlId": "gms.m13.qa.start"
+        },
+        {
+          "id": "stop",
+          "label": "Stop",
+          "primary": false,
+          "controlId": "gms.m13.qa.stop"
+        }
+      ],
+      "columns": [
+        "Rule",
+        "Observation",
+        "Action intent",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Demo threshold",
+          "Health 1000",
+          "None",
+          "Proposed"
+        ],
+        [
+          "Fixture reset",
+          "Ready",
+          "ResetDemo",
+          "Dry run"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Mode",
+          "value": "Dry run"
+        },
+        {
+          "label": "Target",
+          "value": "Fixture only"
+        },
+        {
+          "label": "Actions",
+          "value": "None executed"
+        },
+        {
+          "label": "Authority",
+          "value": "No live game"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m13.qa.table"
+    },
+    {
+      "routeId": "gms.m14.settings",
+      "moduleId": "M14",
+      "serviceOwner": "G08",
+      "visualOwner": "G08",
+      "group": "START",
+      "icon": "⚙",
+      "title": "Settings",
+      "subtitle": "Cài đặt chung do G08 quản lý; không sửa theme trong module.",
+      "fields": [
+        {
+          "id": "language",
+          "label": "Language",
+          "value": "Tiếng Việt",
+          "options": [
+            "Tiếng Việt",
+            "English"
+          ],
+          "controlId": "gms.m14.settings.language"
+        },
+        {
+          "id": "theme",
+          "label": "Theme",
+          "value": "Dark",
+          "options": [
+            "Dark"
+          ],
+          "controlId": "gms.m14.settings.theme"
+        },
+        {
+          "id": "scale",
+          "label": "UI scale",
+          "value": "100%",
+          "options": [
+            "100%",
+            "125%",
+            "150%"
+          ],
+          "controlId": "gms.m14.settings.scale"
+        }
+      ],
+      "actions": [
+        {
+          "id": "apply",
+          "label": "Apply",
+          "primary": true,
+          "controlId": "gms.m14.settings.apply"
+        },
+        {
+          "id": "reset",
+          "label": "Reset",
+          "primary": false,
+          "controlId": "gms.m14.settings.reset"
+        }
+      ],
+      "columns": [
+        "Setting",
+        "Value",
+        "Owner"
+      ],
+      "rows": [
+        [
+          "Theme",
+          "Dark navy",
+          "G08"
+        ],
+        [
+          "Data grid row",
+          "34 DIP",
+          "G08"
+        ],
+        [
+          "Read-only mode",
+          "Enabled",
+          "G00"
+        ],
+        [
+          "AI off by default",
+          "Yes",
+          "G10"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Design version",
+          "value": "1.2"
+        },
+        {
+          "label": "Min size",
+          "value": "1100 × 720 DIP"
+        },
+        {
+          "label": "Default",
+          "value": "1440 × 900 DIP"
+        },
+        {
+          "label": "Preview",
+          "value": "No persistent settings"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m14.settings.table"
+    },
+    {
+      "routeId": "gms.m16.providers",
+      "moduleId": "M16",
+      "serviceOwner": "G10",
+      "visualOwner": "G08",
+      "group": "AI STUDIO",
+      "icon": "◇",
+      "title": "AI Provider Manager",
+      "subtitle": "Cấu hình profile; key thật không xuất hiện trong bản thiết kế.",
+      "fields": [
+        {
+          "id": "provider",
+          "label": "Provider",
+          "value": "OpenAI",
+          "options": [
+            "OpenAI",
+            "Claude",
+            "Gemini",
+            "Grok",
+            "Muse",
+            "Codex"
+          ],
+          "controlId": "gms.m16.providers.provider"
+        },
+        {
+          "id": "model",
+          "label": "Model",
+          "value": "Not configured",
+          "options": [],
+          "controlId": "gms.m16.providers.model"
+        },
+        {
+          "id": "key",
+          "label": "Key status",
+          "value": "Not set",
+          "options": [],
+          "controlId": "gms.m16.providers.key"
+        }
+      ],
+      "actions": [
+        {
+          "id": "add",
+          "label": "Add profile",
+          "primary": true,
+          "controlId": "gms.m16.providers.add"
+        },
+        {
+          "id": "test",
+          "label": "Test connection",
+          "primary": false,
+          "controlId": "gms.m16.providers.test"
+        },
+        {
+          "id": "rotate",
+          "label": "Rotate key",
+          "primary": false,
+          "controlId": "gms.m16.providers.rotate"
+        }
+      ],
+      "columns": [
+        "Provider",
+        "Profile",
+        "Model",
+        "Credential",
+        "Status"
+      ],
+      "rows": [
+        [
+          "OpenAI",
+          "GPT",
+          "—",
+          "Not set",
+          "Offline"
+        ],
+        [
+          "Anthropic",
+          "Claude",
+          "—",
+          "Not set",
+          "Offline"
+        ],
+        [
+          "Google",
+          "Gemini",
+          "—",
+          "Not set",
+          "Offline"
+        ],
+        [
+          "xAI",
+          "Grok",
+          "—",
+          "Not set",
+          "Offline"
+        ],
+        [
+          "Meta",
+          "Muse",
+          "—",
+          "Not set",
+          "Offline"
+        ],
+        [
+          "OpenAI",
+          "Codex Agent",
+          "—",
+          "Not set",
+          "Offline"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Credential storage",
+          "value": "Secret reference"
+        },
+        {
+          "label": "Outbound",
+          "value": "Disabled"
+        },
+        {
+          "label": "Live API test",
+          "value": "Not run"
+        },
+        {
+          "label": "Costs",
+          "value": "Unknown until configured"
+        }
+      ],
+      "stats": [
+        {
+          "label": "PROVIDERS",
+          "value": "6"
+        },
+        {
+          "label": "CONNECTED",
+          "value": "0"
+        },
+        {
+          "label": "MODE",
+          "value": "Offline"
+        }
+      ],
+      "tableId": "gms.m16.providers.table"
+    },
+    {
+      "routeId": "gms.m16.workspace",
+      "moduleId": "M16",
+      "serviceOwner": "G10",
+      "visualOwner": "G08",
+      "group": "AI STUDIO",
+      "icon": "✧",
+      "title": "AI Workspace",
+      "subtitle": "Phân tích evidence đã chọn qua provider được cấp quyền.",
+      "fields": [
+        {
+          "id": "mode",
+          "label": "Mode",
+          "value": "Compare",
+          "options": [
+            "Analysis",
+            "Compare",
+            "Debug plan",
+            "Code review"
+          ],
+          "controlId": "gms.m16.workspace.mode"
+        },
+        {
+          "id": "provider",
+          "label": "Providers",
+          "value": "GPT + Claude (mock)",
+          "options": [
+            "GPT + Claude (mock)",
+            "Gemini (mock)",
+            "Muse (mock)",
+            "Grok (mock)"
+          ],
+          "controlId": "gms.m16.workspace.provider"
+        },
+        {
+          "id": "scope",
+          "label": "Context",
+          "value": "Selected evidence",
+          "options": [],
+          "controlId": "gms.m16.workspace.scope"
+        },
+        {
+          "id": "budget",
+          "label": "Token budget",
+          "value": "4000",
+          "options": [],
+          "controlId": "gms.m16.workspace.budget"
+        }
+      ],
+      "actions": [
+        {
+          "id": "preview",
+          "label": "Preview context",
+          "primary": true,
+          "controlId": "gms.m16.workspace.preview"
+        },
+        {
+          "id": "run",
+          "label": "Run analysis",
+          "primary": false,
+          "controlId": "gms.m16.workspace.run"
+        },
+        {
+          "id": "stop",
+          "label": "Stop",
+          "primary": false,
+          "controlId": "gms.m16.workspace.stop"
+        }
+      ],
+      "columns": [
+        "Provider",
+        "Finding",
+        "Stage",
+        "Evidence"
+      ],
+      "rows": [
+        [
+          "GPT (mock)",
+          "Value observed; semantics unknown",
+          "Insufficient",
+          "Fixture A"
+        ],
+        [
+          "Claude (mock)",
+          "Propose controlled comparison",
+          "Proposed",
+          "Fixture A/B"
+        ],
+        [
+          "Compare",
+          "No verified conclusion",
+          "Insufficient",
+          "Mock report"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Outbound consent",
+          "value": "Not granted"
+        },
+        {
+          "label": "Mode",
+          "value": "Mock only"
+        },
+        {
+          "label": "Actual tokens",
+          "value": "—"
+        },
+        {
+          "label": "Actual cost",
+          "value": "—"
+        },
+        {
+          "label": "Key status",
+          "value": "Not configured"
+        },
+        {
+          "label": "No API call",
+          "value": "Design preview"
+        }
+      ],
+      "stats": [
+        {
+          "label": "MODE",
+          "value": "Compare"
+        },
+        {
+          "label": "PROVIDERS",
+          "value": "2 mock"
+        },
+        {
+          "label": "COST",
+          "value": "—"
+        }
+      ],
+      "tableId": "gms.m16.workspace.table"
+    },
+    {
+      "routeId": "gms.m16.review",
+      "moduleId": "M16",
+      "serviceOwner": "G10",
+      "visualOwner": "G08",
+      "group": "AI STUDIO",
+      "icon": "≍",
+      "title": "AI Review",
+      "subtitle": "So sánh claim, nguồn và điểm khác biệt giữa các AI.",
+      "fields": [
+        {
+          "id": "report",
+          "label": "Analysis report",
+          "value": "Demo report",
+          "options": [],
+          "controlId": "gms.m16.review.report"
+        },
+        {
+          "id": "stage",
+          "label": "Stage",
+          "value": "All",
+          "options": [
+            "All",
+            "Proposed",
+            "Correlated",
+            "Insufficient",
+            "Rejected"
+          ],
+          "controlId": "gms.m16.review.stage"
+        }
+      ],
+      "actions": [
+        {
+          "id": "compare",
+          "label": "Compare",
+          "primary": true,
+          "controlId": "gms.m16.review.compare"
+        },
+        {
+          "id": "evidence",
+          "label": "Open evidence",
+          "primary": false,
+          "controlId": "gms.m16.review.evidence"
+        },
+        {
+          "id": "export",
+          "label": "Export report",
+          "primary": false,
+          "controlId": "gms.m16.review.export"
+        }
+      ],
+      "columns": [
+        "Claim",
+        "GPT mock",
+        "Claude mock",
+        "Decision"
+      ],
+      "rows": [
+        [
+          "Field semantics",
+          "Unknown",
+          "Unknown",
+          "Insufficient"
+        ],
+        [
+          "Suggest validation",
+          "Yes",
+          "Yes",
+          "Proposed"
+        ],
+        [
+          "Causal code link",
+          "Not proven",
+          "Not proven",
+          "Unverified"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Verification",
+          "value": "Requires independent evidence"
+        },
+        {
+          "label": "Provenance",
+          "value": "Synthetic"
+        },
+        {
+          "label": "Judge",
+          "value": "Not run"
+        },
+        {
+          "label": "Score",
+          "value": "Not probability"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m16.review.table"
+    },
+    {
+      "routeId": "gms.m16.debug",
+      "moduleId": "M16",
+      "serviceOwner": "G10",
+      "visualOwner": "G08",
+      "group": "AI STUDIO",
+      "icon": "⚒",
+      "title": "Debug Agent",
+      "subtitle": "Review source trong worktree được cấp quyền; không sửa main.",
+      "fields": [
+        {
+          "id": "assignment",
+          "label": "Assignment",
+          "value": "Not assigned",
+          "options": [],
+          "controlId": "gms.m16.debug.assignment"
+        },
+        {
+          "id": "group",
+          "label": "Group",
+          "value": "Gxx",
+          "options": [],
+          "controlId": "gms.m16.debug.group"
+        },
+        {
+          "id": "agent",
+          "label": "Agent",
+          "value": "Codex mock",
+          "options": [],
+          "controlId": "gms.m16.debug.agent"
+        },
+        {
+          "id": "mode",
+          "label": "Mode",
+          "value": "Review only",
+          "options": [
+            "Review only",
+            "Approved worktree patch"
+          ],
+          "controlId": "gms.m16.debug.mode"
+        }
+      ],
+      "actions": [
+        {
+          "id": "review",
+          "label": "Review diff",
+          "primary": true,
+          "controlId": "gms.m16.debug.review"
+        },
+        {
+          "id": "test",
+          "label": "Open test plan",
+          "primary": false,
+          "controlId": "gms.m16.debug.test"
+        },
+        {
+          "id": "guard",
+          "label": "Check scope",
+          "primary": false,
+          "controlId": "gms.m16.debug.guard"
+        }
+      ],
+      "columns": [
+        "Task",
+        "Path / evidence",
+        "Result",
+        "Status"
+      ],
+      "rows": [
+        [
+          "Assignment",
+          "Not assigned",
+          "Blocked",
+          "Demo"
+        ],
+        [
+          "Diff",
+          "No changes",
+          "Not run",
+          "Demo"
+        ],
+        [
+          "Guard",
+          "No real repo",
+          "Not run",
+          "Demo"
+        ]
+      ],
+      "details": [
+        {
+          "label": "Mode",
+          "value": "Review only"
+        },
+        {
+          "label": "Worktree",
+          "value": "None"
+        },
+        {
+          "label": "Live agent",
+          "value": "Disabled"
+        },
+        {
+          "label": "Merge",
+          "value": "Not available"
+        }
+      ],
+      "stats": [],
+      "tableId": "gms.m16.debug.table"
+    }
+  ]
+}

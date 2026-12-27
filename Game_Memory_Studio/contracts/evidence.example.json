@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "projectId": "00000000-0000-4000-8000-000000000001",
+  "createdAt": "2026-12-27T03:30:00Z",
+  "target": {"architecture": "x86", "imageName": "Gms.TestTarget.exe", "fingerprint": null},
+  "redactionPolicy": "default",
+  "observations": [
+    {
+      "id": "00000000-0000-4000-8000-000000000002",
+      "sessionId": "00000000-0000-4000-8000-000000000003",
+      "source": "fixture",
+      "observedAt": "2026-12-27T03:29:00Z",
+      "claim": "Quan sát giá trị Int32 mẫu bằng 1000 trong fixture giả lập.",
+      "stage": "observed",
+      "observationRefs": ["00000000-0000-4000-8000-000000000004"],
+      "limitations": ["Dữ liệu minh họa, không phải địa chỉ hoặc giá trị từ game thật."],
+      "provenance": "Synthetic example; no live process was inspected.",
+      "status": "valid",
+      "valueType": "int32",
+      "displayValue": "1000"
+    }
+  ],
+  "warnings": ["Ví dụ cấu trúc JSON; không phải kết quả đo thực tế."]
+}

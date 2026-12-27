@@ -1,0 +1,107 @@
+# TEMPLATE ONLY: replace @OWNER_Gxx with real user/team before activation.
+# Review is separate from scope validation.
+
+# G00
+/src/Gms.Contracts/ @OWNER_G00
+/src/Gms.Application/ @OWNER_G00
+/src/Gms.Bootstrap/ @OWNER_G00
+/src/Gms.Presentation.Contracts/ @OWNER_G00
+/tests/Gms.ContractTests/ @OWNER_G00
+/governance/ @OWNER_G00
+/scripts/guards/ @OWNER_G00
+/docs/adr/ @OWNER_G00
+/.github/ @OWNER_G00
+/licenses/ @OWNER_G00
+/handoffs/G00/ @OWNER_G00
+/agents/ @OWNER_G00
+/contracts/ @OWNER_G00
+/docs/design/ @OWNER_G00
+/work-orders/ @OWNER_G00
+/prompts/ @OWNER_G00
+/audit/ @OWNER_G00
+/Gms.sln @OWNER_G00
+/global.json @OWNER_G00
+/Directory.Build.props @OWNER_G00
+/Directory.Packages.props @OWNER_G00
+/Directory.Build.targets @OWNER_G00
+/NuGet.Config @OWNER_G00
+/AGENTS.md @OWNER_G00
+/README.md @OWNER_G00
+/.gitignore @OWNER_G00
+/START_HERE.md @OWNER_G00
+/FINAL_READ_FIRST.md @OWNER_G00
+/PROMPTS_ALL_GROUPS.md @OWNER_G00
+
+# G01
+/src/Gms.Infrastructure.Windows/ @OWNER_G01
+/src/Gms.Features.Target/ @OWNER_G01
+/src/Gms.Features.Picker/ @OWNER_G01
+/src/Gms.Features.Memory/ @OWNER_G01
+/tests/Gms.UnitTests.M01/ @OWNER_G01
+/tests/Gms.UnitTests.M02/ @OWNER_G01
+/tests/Gms.UnitTests.M03/ @OWNER_G01
+/handoffs/G01/ @OWNER_G01
+
+# G02
+/src/Gms.Features.Scanner/ @OWNER_G02
+/src/Gms.Features.Watch/ @OWNER_G02
+/tests/Gms.UnitTests.M04/ @OWNER_G02
+/tests/Gms.UnitTests.M05/ @OWNER_G02
+/handoffs/G02/ @OWNER_G02
+
+# G03
+/src/Gms.Features.Snapshot/ @OWNER_G03
+/src/Gms.Features.Structure/ @OWNER_G03
+/tests/Gms.UnitTests.M06/ @OWNER_G03
+/tests/Gms.UnitTests.M07/ @OWNER_G03
+/handoffs/G03/ @OWNER_G03
+
+# G04
+/src/Gms.Features.Disassembly/ @OWNER_G04
+/src/Gms.Features.StaticAnalysis/ @OWNER_G04
+/tests/Gms.UnitTests.M08/ @OWNER_G04
+/tests/Gms.UnitTests.M09/ @OWNER_G04
+/handoffs/G04/ @OWNER_G04
+
+# G05
+/src/Gms.Features.Events/ @OWNER_G05
+/src/Gms.Features.Correlation/ @OWNER_G05
+/tests/Gms.UnitTests.M10/ @OWNER_G05
+/tests/Gms.UnitTests.M11/ @OWNER_G05
+/handoffs/G05/ @OWNER_G05
+
+# G06
+/src/Gms.Infrastructure.Storage/ @OWNER_G06
+/src/Gms.Features.Export/ @OWNER_G06
+/tests/Gms.UnitTests.M12/ @OWNER_G06
+/handoffs/G06/ @OWNER_G06
+
+# G07
+/src/Gms.Features.TestBridge/ @OWNER_G07
+/tests/Gms.UnitTests.M13/ @OWNER_G07
+/handoffs/G07/ @OWNER_G07
+
+# G08
+/src/Gms.App/ @OWNER_G08
+/src/Gms.Presentation.Shared/ @OWNER_G08
+/tests/Gms.UnitTests.M14/ @OWNER_G08
+/handoffs/G08/ @OWNER_G08
+/src/Gms.Presentation.Pages/ @OWNER_G08
+/ui-starter/src/ @OWNER_G08
+/ui-starter/design/ @OWNER_G08
+/ui-starter/preview/ @OWNER_G08
+/ui-starter/README.md @OWNER_G08
+
+# G09
+/fixtures/ @OWNER_G09
+/tests/Gms.WindowsIntegrationTests/ @OWNER_G09
+/tests/Gms.EndToEndTests/ @OWNER_G09
+/tests/Gms.Benchmarks/ @OWNER_G09
+/tests/Gms.GovernanceTests/ @OWNER_G09
+/handoffs/G09/ @OWNER_G09
+
+# G10
+/src/Gms.Features.Ai/ @OWNER_G10
+/src/Gms.Infrastructure.Ai/ @OWNER_G10
+/tests/Gms.UnitTests.M16/ @OWNER_G10
+/handoffs/G10/ @OWNER_G10

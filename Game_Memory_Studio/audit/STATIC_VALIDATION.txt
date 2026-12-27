@@ -1,0 +1,18 @@
+PASS: 1 permitted case; 8 rejected cases. No real Git or provider tested.
+PASS 11 unique groups / 17 modules / 22 routes, disjoint path ownership
+PASS No preassigned production tickets
+PASS 38 unique work orders exactly match group registry
+PASS All task owners and dependencies valid
+PASS Dependency graph acyclic
+PASS 11 group cards and 11 unique prompt files exist
+PASS No domain group owns UI roots
+PASS All route visual ownership G08, service ownership preserved
+PASS Main UI manifest copies/route IDs match
+PASS 175 unique reserved UI control IDs (158 main + 17 extension)
+PASS Main/extension layouts G08; fixture table shape valid
+PASS All JSON documents parse
+PASS Both JSON Schema sample documents validate
+PASS XAML and csproj XML syntax
+PASS Main HTML uses exact same JSON manifest
+PASS Both browser preview scripts syntax-check
+NOT RUN actual Windows WPF build/render, native readers, ETW, OS HUD, live API, end-to-end production. Not production certification.

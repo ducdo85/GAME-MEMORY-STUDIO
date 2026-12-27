@@ -1,0 +1,448 @@
+{
+  "registryVersion": "1.4-final",
+  "status": "proposed-final-unassigned",
+  "authority": "G00 after product owner approval",
+  "groups": [
+    {
+      "groupId": "G00",
+      "title": "Chief Architect & Integrator",
+      "modules": [
+        "M00"
+      ],
+      "ownedRoots": [
+        "src/Gms.Contracts/",
+        "src/Gms.Application/",
+        "src/Gms.Bootstrap/",
+        "src/Gms.Presentation.Contracts/",
+        "tests/Gms.ContractTests/",
+        "governance/",
+        "scripts/guards/",
+        "docs/adr/",
+        ".github/",
+        "licenses/",
+        "handoffs/G00/",
+        "agents/",
+        "contracts/",
+        "docs/design/",
+        "work-orders/",
+        "prompts/",
+        "audit/"
+      ],
+      "ownedFiles": [
+        "Gms.sln",
+        "global.json",
+        "Directory.Build.props",
+        "Directory.Packages.props",
+        "Directory.Build.targets",
+        "NuGet.Config",
+        "AGENTS.md",
+        "README.md",
+        ".gitignore",
+        "START_HERE.md",
+        "FINAL_READ_FIRST.md",
+        "PROMPTS_ALL_GROUPS.md"
+      ],
+      "workOrders": [
+        "WO-000",
+        "WO-000-B"
+      ],
+      "testIds": [
+        "T000–T006"
+      ],
+      "scope": "Frozen contracts, shared ports, DI, package lock, CI gates; no feature implementation.",
+      "assignmentState": "unassigned",
+      "routeIds": [],
+      "serviceRouteIds": [],
+      "visualRouteIds": []
+    },
+    {
+      "groupId": "G01",
+      "title": "Windows & Read-only Memory",
+      "modules": [
+        "M01",
+        "M02",
+        "M03"
+      ],
+      "ownedRoots": [
+        "src/Gms.Infrastructure.Windows/",
+        "src/Gms.Features.Target/",
+        "src/Gms.Features.Picker/",
+        "src/Gms.Features.Memory/",
+        "tests/Gms.UnitTests.M01/",
+        "tests/Gms.UnitTests.M02/",
+        "tests/Gms.UnitTests.M03/",
+        "handoffs/G01/"
+      ],
+      "ownedFiles": [],
+      "workOrders": [
+        "WO-010",
+        "WO-020",
+        "WO-030",
+        "WO-020-B"
+      ],
+      "testIds": [
+        "T010–T015",
+        "T020–T025",
+        "T030–T037"
+      ],
+      "scope": "Only owner of native process/window/memory adapter. No writes/injection. Business services/data only; no visual/UI/XAML paths.",
+      "assignmentState": "unassigned",
+      "routeIds": [
+        "gms.m01.target",
+        "gms.m02.picker",
+        "gms.m03.map",
+        "gms.m03.hex"
+      ],
+      "serviceRouteIds": [
+        "gms.m01.target",
+        "gms.m02.picker",
+        "gms.m03.map",
+        "gms.m03.hex"
+      ],
+      "visualRouteIds": []
+    },
+    {
+      "groupId": "G02",
+      "title": "Scanner & Watch",
+      "modules": [
+        "M04",
+        "M05"
+      ],
+      "ownedRoots": [
+        "src/Gms.Features.Scanner/",
+        "src/Gms.Features.Watch/",
+        "tests/Gms.UnitTests.M04/",
+        "tests/Gms.UnitTests.M05/",
+        "handoffs/G02/"
+      ],
+      "ownedFiles": [],
+      "workOrders": [
+        "WO-040-A",
+        "WO-040-B",
+        "WO-050",
+        "WO-040-C"
+      ],
+      "testIds": [
+        "T040–T049",
+        "T050–T057"
+      ],
+      "scope": "Consume IMemoryReader, never duplicate Win32 access or contracts. Business services/data only; no visual/UI/XAML paths.",
+      "assignmentState": "unassigned",
+      "routeIds": [
+        "gms.m04.scanner",
+        "gms.m05.watch"
+      ],
+      "serviceRouteIds": [
+        "gms.m04.scanner",
+        "gms.m05.watch"
+      ],
+      "visualRouteIds": []
+    },
+    {
+      "groupId": "G03",
+      "title": "Offline Data & Structure",
+      "modules": [
+        "M06",
+        "M07"
+      ],
+      "ownedRoots": [
+        "src/Gms.Features.Snapshot/",
+        "src/Gms.Features.Structure/",
+        "tests/Gms.UnitTests.M06/",
+        "tests/Gms.UnitTests.M07/",
+        "handoffs/G03/"
+      ],
+      "ownedFiles": [],
+      "workOrders": [
+        "WO-060",
+        "WO-070"
+      ],
+      "testIds": [
+        "T060–T066",
+        "T070–T079"
+      ],
+      "scope": "Snapshot and offline pointer candidates within authorized scope. Business services/data only; no visual/UI/XAML paths.",
+      "assignmentState": "unassigned",
+      "routeIds": [
+        "gms.m06.snapshot",
+        "gms.m07.structure",
+        "gms.m07.pointer"
+      ],
+      "serviceRouteIds": [
+        "gms.m06.snapshot",
+        "gms.m07.structure",
+        "gms.m07.pointer"
+      ],
+      "visualRouteIds": []
+    },
+    {
+      "groupId": "G04",
+      "title": "Binary & Static Analysis",
+      "modules": [
+        "M08",
+        "M09"
+      ],
+      "ownedRoots": [
+        "src/Gms.Features.Disassembly/",
+        "src/Gms.Features.StaticAnalysis/",
+        "tests/Gms.UnitTests.M08/",
+        "tests/Gms.UnitTests.M09/",
+        "handoffs/G04/"
+      ],
+      "ownedFiles": [],
+      "workOrders": [
+        "WO-080",
+        "WO-090"
+      ],
+      "testIds": [
+        "T080–T087",
+        "T090–T096"
+      ],
+      "scope": "Iced, authorized static import/symbols. Business services/data only; no visual/UI/XAML paths.",
+      "assignmentState": "unassigned",
+      "routeIds": [
+        "gms.m08.asm",
+        "gms.m09.static"
+      ],
+      "serviceRouteIds": [
+        "gms.m08.asm",
+        "gms.m09.static"
+      ],
+      "visualRouteIds": []
+    },
+    {
+      "groupId": "G05",
+      "title": "Observability & Correlation",
+      "modules": [
+        "M10",
+        "M11"
+      ],
+      "ownedRoots": [
+        "src/Gms.Features.Events/",
+        "src/Gms.Features.Correlation/",
+        "tests/Gms.UnitTests.M10/",
+        "tests/Gms.UnitTests.M11/",
+        "handoffs/G05/"
+      ],
+      "ownedFiles": [],
+      "workOrders": [
+        "WO-100",
+        "WO-110",
+        "WO-110-B"
+      ],
+      "testIds": [
+        "T100–T106",
+        "T110–T116"
+      ],
+      "scope": "ETW coverage, marker and evidence stages. Business services/data only; no visual/UI/XAML paths.",
+      "assignmentState": "unassigned",
+      "routeIds": [
+        "gms.m10.events",
+        "gms.m11.correlation"
+      ],
+      "serviceRouteIds": [
+        "gms.m10.events",
+        "gms.m11.correlation"
+      ],
+      "visualRouteIds": []
+    },
+    {
+      "groupId": "G06",
+      "title": "Storage & Export",
+      "modules": [
+        "M12"
+      ],
+      "ownedRoots": [
+        "src/Gms.Infrastructure.Storage/",
+        "src/Gms.Features.Export/",
+        "tests/Gms.UnitTests.M12/",
+        "handoffs/G06/"
+      ],
+      "ownedFiles": [],
+      "workOrders": [
+        "WO-120-A",
+        "WO-120-B",
+        "WO-120-C",
+        "WO-120-D"
+      ],
+      "testIds": [
+        "T120–T128"
+      ],
+      "scope": "Single database migration owner; AI report persistence via approved wiring. Business services/data only; no visual/UI/XAML paths.",
+      "assignmentState": "unassigned",
+      "routeIds": [
+        "gms.m12.projects",
+        "gms.m12.evidence"
+      ],
+      "serviceRouteIds": [
+        "gms.m12.projects",
+        "gms.m12.evidence"
+      ],
+      "visualRouteIds": []
+    },
+    {
+      "groupId": "G07",
+      "title": "Automation QA",
+      "modules": [
+        "M13"
+      ],
+      "ownedRoots": [
+        "src/Gms.Features.TestBridge/",
+        "tests/Gms.UnitTests.M13/",
+        "handoffs/G07/"
+      ],
+      "ownedFiles": [],
+      "workOrders": [
+        "WO-130"
+      ],
+      "testIds": [
+        "T130–T137"
+      ],
+      "scope": "Approved fixture/API only. Business services/data only; no visual/UI/XAML paths.",
+      "assignmentState": "unassigned",
+      "routeIds": [
+        "gms.m13.qa"
+      ],
+      "serviceRouteIds": [
+        "gms.m13.qa"
+      ],
+      "visualRouteIds": []
+    },
+    {
+      "groupId": "G08",
+      "title": "UI Shell & UX",
+      "modules": [
+        "M14"
+      ],
+      "ownedRoots": [
+        "src/Gms.App/",
+        "src/Gms.Presentation.Shared/",
+        "tests/Gms.UnitTests.M14/",
+        "handoffs/G08/",
+        "src/Gms.Presentation.Pages/",
+        "ui-starter/src/",
+        "ui-starter/design/",
+        "ui-starter/preview/"
+      ],
+      "ownedFiles": [
+        "ui-starter/README.md"
+      ],
+      "workOrders": [
+        "WO-140-A",
+        "WO-140-B",
+        "WO-140-C",
+        "WO-140-D",
+        "WO-140-E"
+      ],
+      "testIds": [
+        "T140–T147"
+      ],
+      "scope": "Sole visual owner: shell, global controls/theme, all 22 feature page layouts, viewmodels/presenters and UI adapters. Owns UI starter source; consumes G00 typed contracts. No domain implementation.",
+      "assignmentState": "unassigned",
+      "routeIds": [
+        "gms.m14.overview",
+        "gms.m14.settings"
+      ],
+      "serviceRouteIds": [
+        "gms.m14.overview",
+        "gms.m14.settings"
+      ],
+      "visualRouteIds": [
+        "gms.m01.target",
+        "gms.m02.picker",
+        "gms.m03.map",
+        "gms.m03.hex",
+        "gms.m04.scanner",
+        "gms.m05.watch",
+        "gms.m06.snapshot",
+        "gms.m07.structure",
+        "gms.m07.pointer",
+        "gms.m08.asm",
+        "gms.m09.static",
+        "gms.m10.events",
+        "gms.m11.correlation",
+        "gms.m12.projects",
+        "gms.m12.evidence",
+        "gms.m13.qa",
+        "gms.m14.overview",
+        "gms.m14.settings",
+        "gms.m16.providers",
+        "gms.m16.workspace",
+        "gms.m16.review",
+        "gms.m16.debug"
+      ]
+    },
+    {
+      "groupId": "G09",
+      "title": "Independent QA",
+      "modules": [
+        "M15"
+      ],
+      "ownedRoots": [
+        "fixtures/",
+        "tests/Gms.WindowsIntegrationTests/",
+        "tests/Gms.EndToEndTests/",
+        "tests/Gms.Benchmarks/",
+        "tests/Gms.GovernanceTests/",
+        "handoffs/G09/"
+      ],
+      "ownedFiles": [],
+      "workOrders": [
+        "WO-015-A",
+        "WO-015-B",
+        "WO-015-C",
+        "WO-015-D",
+        "WO-015-E",
+        "WO-015-F"
+      ],
+      "testIds": [
+        "G0–G4 independent acceptance"
+      ],
+      "scope": "Fixture oracle and integration tests; report bugs rather than editing features.",
+      "assignmentState": "unassigned",
+      "routeIds": [],
+      "serviceRouteIds": [],
+      "visualRouteIds": []
+    },
+    {
+      "groupId": "G10",
+      "title": "AI Gateway & Debug Copilot",
+      "modules": [
+        "M16"
+      ],
+      "ownedRoots": [
+        "src/Gms.Features.Ai/",
+        "src/Gms.Infrastructure.Ai/",
+        "tests/Gms.UnitTests.M16/",
+        "handoffs/G10/"
+      ],
+      "ownedFiles": [],
+      "workOrders": [
+        "WO-160-A",
+        "WO-160-B",
+        "WO-160-C",
+        "WO-160-D",
+        "WO-160-E"
+      ],
+      "testIds": [
+        "T160–T175"
+      ],
+      "scope": "Provider adapters, gateway, tool broker, credentials, reports, authorized code review runner. Business services/data only; no visual/UI/XAML paths.",
+      "assignmentState": "unassigned",
+      "routeIds": [
+        "gms.m16.providers",
+        "gms.m16.workspace",
+        "gms.m16.review",
+        "gms.m16.debug"
+      ],
+      "serviceRouteIds": [
+        "gms.m16.providers",
+        "gms.m16.workspace",
+        "gms.m16.review",
+        "gms.m16.debug"
+      ],
+      "visualRouteIds": []
+    }
+  ],
+  "visualOwnership": "G08 sole visual/UI source owner; service owners have no visual roots"
+}

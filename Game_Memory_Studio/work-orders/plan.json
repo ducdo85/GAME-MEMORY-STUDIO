@@ -1,0 +1,479 @@
+{
+  "planVersion": "1.4-final",
+  "state": "UNASSIGNED_DESIGN",
+  "gatePolicy": "Prereqs Accepted by G00; optional work only DisabledApproved with reason, no mandatory work treated as done. Live provider and window-dependent test limitations explicit.",
+  "stages": [
+    "P0",
+    "V1",
+    "QUICK",
+    "V2",
+    "V3",
+    "AI"
+  ],
+  "tickets": [
+    {
+      "workOrderId": "WO-000",
+      "groupId": "G00",
+      "stage": "P0",
+      "requiresAccepted": [],
+      "deliverable": "Create actual solution, empty feature projects, shared contracts/ports and safe mock capabilities, scheduler, policy, dependency locks, CI, path guard and contract/API tests.",
+      "acceptance": "Windows SDK restore/build; exact C# public API registry; no feature business implementation; T000–006; initial freeze candidate.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-000-B",
+      "groupId": "G00",
+      "stage": "P0",
+      "requiresAccepted": [
+        "WO-000"
+      ],
+      "deliverable": "Finalize QuickInspect, Verification and Capture DTO/ports, commands/route/overlay registry, presentation contracts and hash. Freeze combined contract v1.4.",
+      "acceptance": "No phantom types or ambiguous signatures; compile contract tests and approved API hash; assign only ready tickets.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-015-A",
+      "groupId": "G09",
+      "stage": "P0",
+      "requiresAccepted": [
+        "WO-000-B"
+      ],
+      "deliverable": "Independent test target x86/x64, own UIA and custom canvas, deterministic fake reader/event source, ground truth and test matrix.",
+      "acceptance": "Fixture build/run on Windows; fake unavailable/partial/late/cancel; no actual third-party binary.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-010",
+      "groupId": "G01",
+      "stage": "V1",
+      "requiresAccepted": [
+        "WO-015-A"
+      ],
+      "deliverable": "Authorized process/session/module catalog, identity and reference resolver.",
+      "acceptance": "T010–015, x86/x64, PID reuse, exit and cleanup.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-020",
+      "groupId": "G01",
+      "stage": "V1",
+      "requiresAccepted": [
+        "WO-010"
+      ],
+      "deliverable": "Window picker and UIA async inspector.",
+      "acceptance": "T020–025, DPI/window-only, no code inference.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-030",
+      "groupId": "G01",
+      "stage": "V1",
+      "requiresAccepted": [
+        "WO-010"
+      ],
+      "deliverable": "Read-only memory region map and reader port.",
+      "acceptance": "T030–037, permissions, valid ranges, partial, pointer width.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-040-A",
+      "groupId": "G02",
+      "stage": "V1",
+      "requiresAccepted": [
+        "WO-015-A"
+      ],
+      "deliverable": "Typed scan job/filter/lineage with fake provider; no native APIs.",
+      "acceptance": "T040–049 applicable mock tests; deterministic paging, caps, cancellation.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-040-B",
+      "groupId": "G02",
+      "stage": "V1",
+      "requiresAccepted": [
+        "WO-040-A",
+        "WO-030"
+      ],
+      "deliverable": "Wire scanner to approved reader on own fixture.",
+      "acceptance": "All M04 fixture integration, no duplicate reader.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-050",
+      "groupId": "G02",
+      "stage": "V1",
+      "requiresAccepted": [
+        "WO-030",
+        "WO-120-A"
+      ],
+      "deliverable": "Watch list scheduler, freshness, bookmark definitions and persist approved references.",
+      "acceptance": "T050–057, missing/stale/cancel, no write/freeze.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-120-A",
+      "groupId": "G06",
+      "stage": "V1",
+      "requiresAccepted": [
+        "WO-000-B"
+      ],
+      "deliverable": "V1 project storage, JSON/CSV export, redaction, reopen offline.",
+      "acceptance": "V1 M12 tests T120–128 applicable; schema/atomic persistence.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-140-A",
+      "groupId": "G08",
+      "stage": "V1",
+      "requiresAccepted": [
+        "WO-020",
+        "WO-040-B",
+        "WO-050",
+        "WO-120-A"
+      ],
+      "deliverable": "Validate prototype on Windows (may mock-design earlier after freeze), implement G08 shell and V1 page adapters, gate unavailable future routes.",
+      "acceptance": "T140–147 applicable; actual build/render, DPI 100/150, route DI, no domain access from VM.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-015-B",
+      "groupId": "G09",
+      "stage": "V1",
+      "requiresAccepted": [
+        "WO-140-A"
+      ],
+      "deliverable": "Independent V1 E2E, perf baseline, permissions, cancel, exported evidence.",
+      "acceptance": "G1 gate evidence: all V1 mandatory tests pass or block; x86/x64 fixture and scope.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-020-B",
+      "groupId": "G01",
+      "stage": "QUICK",
+      "requiresAccepted": [
+        "WO-020",
+        "WO-015-B"
+      ],
+      "deliverable": "Authorized hover observation, hotkey lifecycle, DPI and scope; optional screenshot provider capability POC.",
+      "acceptance": "T021A–E; late results ignored; no pixel→address; unsupported fallback.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-040-C",
+      "groupId": "G02",
+      "stage": "QUICK",
+      "requiresAccepted": [
+        "WO-040-B",
+        "WO-050",
+        "WO-015-B"
+      ],
+      "deliverable": "Repeat Verification shortlist, immutable 2/3 action trials and no-action control; per-candidate coverage/match and timestamps.",
+      "acceptance": "T041A–F; deterministic fixture, no write; 3/3 not claimed semantics.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-120-D",
+      "groupId": "G06",
+      "stage": "QUICK",
+      "requiresAccepted": [
+        "WO-120-A",
+        "WO-020-B",
+        "WO-040-C"
+      ],
+      "deliverable": "Capture frozen visible/context bundle, view revision, selected/retained scope, checksums/redaction. Optional approved screenshot only if provider POC.",
+      "acceptance": "T121A–D; no raw dump/default screenshot, unavailable code explicit.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-140-E",
+      "groupId": "G08",
+      "stage": "QUICK",
+      "requiresAccepted": [
+        "WO-020-B",
+        "WO-040-C",
+        "WO-120-D",
+        "WO-140-A"
+      ],
+      "deliverable": "G08 HUD compact/expanded/pin, synced inspector, trial panel and capture preview. Use quick manifest; full code links gated pending V2.",
+      "acceptance": "T141A–B and UI tests; focus, DPI, observation match, no actual target manipulation.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-060",
+      "groupId": "G03",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-030",
+        "WO-120-A",
+        "WO-015-B"
+      ],
+      "deliverable": "Snapshot format/capture/import/diff; offline reader semantics.",
+      "acceptance": "T060–066; integrity, coverage, gaps and cancellation.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-070",
+      "groupId": "G03",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-060"
+      ],
+      "deliverable": "Typed structure and bounded offline reference/path validation/explorer against approved snapshots.",
+      "acceptance": "T070–079; bounds/cycles/mismatch/rebase.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-080",
+      "groupId": "G04",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-030",
+        "WO-060"
+      ],
+      "deliverable": "Iced decoder and authorized selected-byte/pattern inspection.",
+      "acceptance": "T080–087; invalid gaps and architecture/ranges, no patch.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-090",
+      "groupId": "G04",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-080",
+        "WO-120-A"
+      ],
+      "deliverable": "Authorized PE/symbol/static import; optional Ghidra capability.",
+      "acceptance": "T090–096; mismatch and unavailable explicitly; Ghidra optional not simulated.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-100",
+      "groupId": "G05",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-010",
+        "WO-120-A",
+        "WO-015-B"
+      ],
+      "deliverable": "ETW capability and bounded fixture timeline.",
+      "acceptance": "T100–106; scope/loss/provider capability.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-120-B",
+      "groupId": "G06",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-120-A",
+        "WO-060",
+        "WO-100",
+        "WO-070"
+      ],
+      "deliverable": "Storage migrations/events/snapshot/structure/evidence/export.",
+      "acceptance": "T120–128 applicable V2, schema/retention/integrity.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-110",
+      "groupId": "G05",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-020",
+        "WO-050",
+        "WO-060",
+        "WO-080",
+        "WO-100",
+        "WO-120-B"
+      ],
+      "deliverable": "Marker/time/evidence correlation, controlled fixture validation stage.",
+      "acceptance": "T110–116; no causal claim, independent evidence only.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-110-B",
+      "groupId": "G05",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-110",
+        "WO-020-B",
+        "WO-040-C",
+        "WO-090",
+        "WO-120-D"
+      ],
+      "deliverable": "Link HUD/candidate/code evidence and trial records, distinguish explicit source vs hypothesis.",
+      "acceptance": "T141A/source linkage; static mismatch, absent code explicit.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-140-B",
+      "groupId": "G08",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-070",
+        "WO-090",
+        "WO-110-B",
+        "WO-140-E"
+      ],
+      "deliverable": "G08 bind V2 pages and approved code linkage into Quick inspector, no extra view ownership.",
+      "acceptance": "Route registry/DI and all V2 visual states, offline, DPI.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-015-C",
+      "groupId": "G09",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-140-B"
+      ],
+      "deliverable": "Independent V2 acceptance with snapshots/structures/ASM/events/correlation.",
+      "acceptance": "G2 tests, fixture/custom canvas, source and mismatch tests.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-015-F",
+      "groupId": "G09",
+      "stage": "V2",
+      "requiresAccepted": [
+        "WO-140-E",
+        "WO-110-B",
+        "WO-140-B"
+      ],
+      "deliverable": "Independent Quick HUD, trial and capture suite incl full evidence link upgrade.",
+      "acceptance": "All T021A–E,T041A–F,T121A–D,T141A–B; quick core may be demonstrated earlier, final gate here.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-130",
+      "groupId": "G07",
+      "stage": "V3",
+      "requiresAccepted": [
+        "WO-015-C",
+        "WO-015-F",
+        "WO-015-A",
+        "WO-120-B"
+      ],
+      "deliverable": "Fixture-only approved QA bridge, replay/dry-run.",
+      "acceptance": "T130–137; stale/stop/rate/consent, no raw memory input or third-party control.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-140-C",
+      "groupId": "G08",
+      "stage": "V3",
+      "requiresAccepted": [
+        "WO-130"
+      ],
+      "deliverable": "G08 QA screen adapter and scope/stop UI.",
+      "acceptance": "Dry-run and disabled state from actual port.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-015-D",
+      "groupId": "G09",
+      "stage": "V3",
+      "requiresAccepted": [
+        "WO-140-C"
+      ],
+      "deliverable": "Independent QA bridge integration.",
+      "acceptance": "G3 acceptance, report failure/blocked.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-160-A",
+      "groupId": "G10",
+      "stage": "AI",
+      "requiresAccepted": [
+        "WO-000-B"
+      ],
+      "deliverable": "Provider-neutral gateway/adapter mocks, capability profile/secret storage port & error semantics. No UI.",
+      "acceptance": "T160–175 applicable mock tests; secret isolation and offline fallback; contract RFC only if needed.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-160-B",
+      "groupId": "G10",
+      "stage": "AI",
+      "requiresAccepted": [
+        "WO-160-A"
+      ],
+      "deliverable": "REST adapters GPT/Claude/Gemini/Grok/Muse, model capability negotiation, consent/budgets. Live test only keys+cost approval.",
+      "acceptance": "Mock transport and error matrix for each; live provider status NotConfigured/NOT RUN without key.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-120-C",
+      "groupId": "G06",
+      "stage": "AI",
+      "requiresAccepted": [
+        "WO-120-B",
+        "WO-160-A"
+      ],
+      "deliverable": "AI report persistence and export references via shared port.",
+      "acceptance": "Schema/redaction/usage nulls; no provider SDK or secret in database.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-160-C",
+      "groupId": "G10",
+      "stage": "AI",
+      "requiresAccepted": [
+        "WO-160-B",
+        "WO-120-C",
+        "WO-015-C"
+      ],
+      "deliverable": "Context builder, tool broker, compare/debug/reverse assistant report.",
+      "acceptance": "Consent, scope, provider normalization, prompt injection handling and evidence refs.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-160-D",
+      "groupId": "G10",
+      "stage": "AI",
+      "requiresAccepted": [
+        "WO-160-C"
+      ],
+      "deliverable": "Optional isolated Codex runner with explicit worktree/ticket, proposed diff and allow-listed tests only.",
+      "acceptance": "Must enforce isolation; otherwise disable runner and offer text-only review, no auto merge.",
+      "optional": true
+    },
+    {
+      "workOrderId": "WO-160-E",
+      "groupId": "G10",
+      "stage": "AI",
+      "requiresAccepted": [
+        "WO-160-C",
+        "WO-120-D",
+        "WO-015-F"
+      ],
+      "deliverable": "Approved selected capture review via gateway.",
+      "acceptance": "No outbound default; same snapshot provenance and capture hash, preview consent.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-140-D",
+      "groupId": "G08",
+      "stage": "AI",
+      "requiresAccepted": [
+        "WO-160-E",
+        "WO-160-D",
+        "WO-120-C",
+        "WO-140-C"
+      ],
+      "deliverable": "G08 AI Provider/Workspace/Review/Debug pages and capability-disabled states.",
+      "acceptance": "No actual key display, no core dependency on AI, disabled runner if optional gate not passed.",
+      "optional": false
+    },
+    {
+      "workOrderId": "WO-015-E",
+      "groupId": "G09",
+      "stage": "AI",
+      "requiresAccepted": [
+        "WO-140-D",
+        "WO-015-D"
+      ],
+      "deliverable": "Independent AI/governance and final integrated gate.",
+      "acceptance": "G4/GFinal: mock/consent/scope/schema+offline regression; live tests explicitly not run if unavailable.",
+      "optional": false
+    }
+  ]
+}

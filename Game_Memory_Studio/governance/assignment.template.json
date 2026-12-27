@@ -1,0 +1,17 @@
+{
+  "ticketId": "FILL_BY_COORDINATOR",
+  "groupId": "Gxx",
+  "workOrderId": "WO-xxx",
+  "assignedBy": "FILL",
+  "reviewer": "FILL",
+  "status": "unassigned",
+  "mode": "write",
+  "baseCommit": "FILL_FULL_GIT_COMMIT",
+  "contractHash": "FILL_SHA256",
+  "branch": "feature/Gxx/WO-xxx",
+  "allowedRoots": [],
+  "allowedFiles": [],
+  "acceptanceTests": [],
+  "leaseId": "FILL",
+  "notes": "Coordinator fills exact paths as subset of trusted registry; no assignment active."
+}

@@ -1,0 +1,129 @@
+{
+  "designVersion": "1.4-final",
+  "visualOwner": "G08",
+  "lockedRouteCount": 22,
+  "description": "Overlay and optional panels only, no additional route. Feature owners provide data services; G08 binds actual controls. IDs below reserved globally.",
+  "surfaces": [
+    {
+      "surfaceId": "gms.m14.quickHud",
+      "moduleId": "M14",
+      "serviceOwner": "G01",
+      "layout": "Compact 320×160 DIP; expanded 420×300 DIP; offset 16; no activate/click-through default; pinned mode.",
+      "controls": [
+        {
+          "controlId": "gms.m14.quickHud.follow",
+          "role": "toggle",
+          "action": "Enable/disable approved observation stream"
+        },
+        {
+          "controlId": "gms.m14.quickHud.pin",
+          "role": "command",
+          "action": "Pin immutable current observation"
+        },
+        {
+          "controlId": "gms.m14.quickHud.expand",
+          "role": "toggle",
+          "action": "Expand facts only"
+        },
+        {
+          "controlId": "gms.m14.quickHud.capture",
+          "role": "command",
+          "action": "Preview/capture approved context"
+        },
+        {
+          "controlId": "gms.m14.quickHud.trial",
+          "role": "command",
+          "action": "Mark valid trial phase via shared service state"
+        }
+      ]
+    },
+    {
+      "surfaceId": "gms.m04.verificationPanel",
+      "moduleId": "M04",
+      "serviceOwner": "G02",
+      "layout": "Optional page mode within existing scanner, same card grid, 34 DIP rows, paginate.",
+      "columns": [
+        "Candidate",
+        "Type",
+        "Current",
+        "Trial 1",
+        "Trial 2",
+        "Trial 3",
+        "Control",
+        "Matches / planned",
+        "Eligible / planned",
+        "Stage"
+      ],
+      "controls": [
+        {
+          "controlId": "gms.m04.verificationPanel.plan",
+          "role": "input",
+          "action": "2 or 3 trials, expected comparator, shortlist caps"
+        },
+        {
+          "controlId": "gms.m04.verificationPanel.before",
+          "role": "command",
+          "action": "Record BEFORE only ready"
+        },
+        {
+          "controlId": "gms.m04.verificationPanel.after",
+          "role": "command",
+          "action": "Record AFTER after BEFORE, user action normal UI"
+        },
+        {
+          "controlId": "gms.m04.verificationPanel.control",
+          "role": "command",
+          "action": "No-action control before/after"
+        },
+        {
+          "controlId": "gms.m04.verificationPanel.matchesOnly",
+          "role": "filter",
+          "action": "Nondestructive filter"
+        },
+        {
+          "controlId": "gms.m04.verificationPanel.cancel",
+          "role": "command",
+          "action": "Cancel leaves completed evidence"
+        },
+        {
+          "controlId": "gms.m04.verificationPanel.table",
+          "role": "table",
+          "action": "Immutable status per candidate and expected closure"
+        }
+      ]
+    },
+    {
+      "surfaceId": "gms.m12.capturePreview",
+      "moduleId": "M12",
+      "serviceOwner": "G06",
+      "layout": "Shared modal/panel, user preview scope, redaction, artifact counts/size.",
+      "controls": [
+        {
+          "controlId": "gms.m12.capturePreview.scope",
+          "role": "input",
+          "action": "Visible view default, selected/all retained optional and bounded"
+        },
+        {
+          "controlId": "gms.m12.capturePreview.screenshot",
+          "role": "toggle",
+          "action": "Optional selected approved capture, default off"
+        },
+        {
+          "controlId": "gms.m12.capturePreview.rawCode",
+          "role": "toggle",
+          "action": "Selected code only, default off"
+        },
+        {
+          "controlId": "gms.m12.capturePreview.confirm",
+          "role": "command",
+          "action": "Capture local immutable context"
+        },
+        {
+          "controlId": "gms.m12.capturePreview.cancel",
+          "role": "command",
+          "action": "Cancel"
+        }
+      ]
+    }
+  ]
+}

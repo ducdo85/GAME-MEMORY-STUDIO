@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gms:ai-report:1.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion","analysisId","providerId","modelId","inputHash","createdAt","promptVersion","status","findings","limitations"],
+  "properties": {
+    "schemaVersion":{"const":"1.1"},
+    "analysisId":{"type":"string","format":"uuid"},
+    "providerId":{"enum":["openai","anthropic","google","xai","meta","codex","compatible"]},
+    "modelId":{"type":"string","minLength":1,"maxLength":300},
+    "inputHash":{"type":"string","pattern":"^[0-9A-Fa-f]{64}$"},
+    "createdAt":{"type":"string","format":"date-time"},
+    "promptVersion":{"type":"string","minLength":1,"maxLength":100},
+    "status":{"enum":["completed","partial","failed","cancelled"]},
+    "findings":{"type":"array","maxItems":1000,"items":{"$ref":"#/$defs/finding"}},
+    "limitations":{"type":"array","maxItems":100,"items":{"type":"string","maxLength":4096}},
+    "toolAuditRefs":{"type":"array","maxItems":1000,"items":{"type":"string","format":"uuid"}},
+    "usage":{"type":"object","additionalProperties":false,"properties":{"inputTokens":{"type":["integer","null"],"minimum":0},"outputTokens":{"type":["integer","null"],"minimum":0},"estimatedCost":{"type":["number","null"],"minimum":0},"reportedCost":{"type":["number","null"],"minimum":0},"currency":{"type":["string","null"],"maxLength":3}}}
+  },
+  "$defs":{"finding":{"type":"object","additionalProperties":false,"required":["id","title","explanation","stage","evidenceRefs","limitations"],"properties":{"id":{"type":"string","format":"uuid"},"title":{"type":"string","maxLength":255},"explanation":{"type":"string","maxLength":8192},"stage":{"enum":["proposed","correlated","insufficient","rejected"]},"evidenceRefs":{"type":"array","maxItems":100,"items":{"type":"string","format":"uuid"}},"limitations":{"type":"array","maxItems":100,"items":{"type":"string","maxLength":4096}},"suggestedDiagnostic":{"type":"string","maxLength":4096},"contradictions":{"type":"array","maxItems":100,"items":{"type":"string","maxLength":4096}}},"allOf":[{"if":{"properties":{"stage":{"const":"correlated"}}},"then":{"properties":{"evidenceRefs":{"minItems":2}}}}]}}
+}

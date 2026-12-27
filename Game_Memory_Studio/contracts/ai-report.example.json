@@ -1,0 +1,13 @@
+{
+  "schemaVersion":"1.1",
+  "analysisId":"00000000-0000-4000-8000-000000000010",
+  "providerId":"openai",
+  "modelId":"mock-fixture-model",
+  "inputHash":"0000000000000000000000000000000000000000000000000000000000000000",
+  "createdAt":"2026-12-27T03:30:00Z",
+  "promptVersion":"fixture-v1",
+  "status":"completed",
+  "findings":[{"id":"00000000-0000-4000-8000-000000000011","title":"Giá trị mẫu chưa xác định vai trò ngữ nghĩa","explanation":"Chỉ một quan sát fixture, cần thử đối chứng để xác nhận.","stage":"insufficient","evidenceRefs":["00000000-0000-4000-8000-000000000002"],"limitations":["Ví dụ giả lập; chưa gọi API hay kiểm thử thực tế."],"suggestedDiagnostic":"So sánh hai snapshot fixture đã được phép."}],
+  "limitations":["Synthetic report used only for schema test."],
+  "usage":{"inputTokens":null,"outputTokens":null,"estimatedCost":null,"reportedCost":null,"currency":null}
+}
